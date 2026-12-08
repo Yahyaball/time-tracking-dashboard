@@ -67,16 +67,18 @@
   }
 </script>
 
-<div class="flex flex-col gap-3">
-  <header>
+<div
+  class="flex flex-col gap-3 md:w-76.5 lg:flex-row lg:w-[clamp(60rem,36rem+37.5vw,69.75rem)]"
+>
+  <header class="lg:flex-1/4">
     <UserCard
       avatar={JeremyAvatar}
       name="Jeremy Robson"
       timeframe={(choice) => (timeframe = choice)}
     />
   </header>
-  <main>
-    <ul class="grid grid-cols-1 gap-3">
+  <main class="lg:flex-3/4">
+    <ul class="grid grid-cols-1 gap-3 md:grid-cols-3 h-full">
       {#each appState as item (item.title)}
         {@const stats = getStats(item, timeframe)}
         <li>
@@ -97,6 +99,6 @@
 <style lang="postcss">
   @reference "./layout.css";
   :global(body) {
-    @apply bg-navy-950 px-3 py-[5.0625rem];
+    @apply bg-navy-950 px-3 py-[5.0625rem] md:px-0 md:py-8 md:flex md:items-center md:justify-center-safe md:min-h-dvh lg:p-0;
   }
 </style>

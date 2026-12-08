@@ -19,25 +19,25 @@
 </script>
 
 <section
-  class="bg-navy-900 rounded-[0.9375rem] min-h-[12.6875rem] flex flex-col gap-3"
+  class="bg-navy-900 rounded-[0.9375rem] min-h-[12.6875rem] flex flex-col md:items-center lg:w-auto lg:h-full lg:items-start"
 >
   <div
-    class="bg-purple-600 flex p-4 rounded-[0.9375rem] gap-3 items-center justify-center"
+    class="bg-purple-600 flex p-4 rounded-[0.9375rem] gap-3 items-center justify-center md:justify-start md:w-full lg:flex-col lg:items-start lg:justify-start lg:gap-5 lg:h-44.25"
   >
     <img
       src={avatar}
       alt=""
-      class="size-8 outline-3 rounded-full outline-white"
+      class="size-8 outline-3 rounded-full outline-white lg:shadow-[0_4px_4px_0_rgba(0,0,0,0.25)]"
     />
-    <h1 class="flex flex-col gap-1 preset-6 text-navy-200">
+    <h1 class="flex flex-col gap-1 preset-6 text-navy-200 lg:gap-0">
       Report for
-      <span class="preset-4 text-white">{name}</span>
+      <span class="preset-4 text-white lg:preset-2">{name}</span>
     </h1>
   </div>
   <div
     role="group"
     aria-label="Timeframe"
-    class="text-purple-500 preset-5 flex justify-between"
+    class="text-purple-500 preset-5 flex justify-between md:justify-start lg:flex-col lg:justify-center lg:gap-[1.3125rem] lg:ml-4 flex-1"
   >
     <UserCardButton
       onClick={() => selectTimeframe("daily")}
