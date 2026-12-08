@@ -1,112 +1,166 @@
-# Frontend Mentor - Time tracking dashboard
+# Frontend Mentor - Time tracking dashboard solution
 
-![Design preview for the Time tracking dashboard coding challenge](./preview.jpg)
+![Svelte](https://img.shields.io/badge/Svelte-%23FF3E00.svg?style=for-the-badge&logo=svelte&logoColor=white)
+![SvelteKit](https://img.shields.io/badge/SvelteKit-%23FF3E00.svg?style=for-the-badge&logo=svelte&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-%2306B6D4.svg?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-%23646CFF.svg?style=for-the-badge&logo=vite&logoColor=white)
+![ESLint](https://img.shields.io/badge/ESLint-%234B3263.svg?style=for-the-badge&logo=eslint&logoColor=white)
+![Frontend Mentor](https://img.shields.io/badge/Frontend_Mentor-%233F54A3.svg?style=for-the-badge&logo=frontendmentor&logoColor=white)
 
-## Welcome! 👋
+This is a solution to the [Time tracking dashboard challenge on Frontend Mentor](https://www.frontendmentor.io/challenges/time-tracking-dashboard-UIQ7167Jw). Frontend Mentor challenges help you improve your coding skills by building realistic projects.
 
-Thanks for checking out this front-end coding challenge.
+## Table of contents
 
-[Frontend Mentor](https://www.frontendmentor.io) challenges help you improve your coding skills by building realistic projects.
+- [Overview](#overview)
+  - [The challenge](#the-challenge)
+  - [Screenshots](#screenshots)
+  - [Links](#links)
+- [My process](#my-process)
+  - [Built with](#built-with)
+  - [What I learned](#what-i-learned)
+  - [Continued development](#continued-development)
+  - [Useful resources](#useful-resources)
+  - [AI Collaboration](#ai-collaboration)
+- [Author](#author)
 
-**To do this challenge, you need a basic understanding of HTML, CSS and JavaScript.**
+## Overview
 
-## The challenge
+### The challenge
 
-Your challenge is to build out this dashboard and get it looking as close to the design as possible.
-
-You can use any tools you like to help you complete the challenge. So if you've got something you'd like to practice, feel free to give it a go.
-
-If you would like to practice working with JSON data, we provide a local `data.json` file for the activities. This means you'll be able to pull the data from there instead of using the content in the `.html` file.
-
-Your users should be able to:
+Users should be able to:
 
 - View the optimal layout for the site depending on their device's screen size
 - See hover states for all interactive elements on the page
 - Switch between viewing Daily, Weekly, and Monthly stats
 
-### Want some support on the challenge? 
+Expected behaviour:
 
-[Join our community](https://www.frontendmentor.io/community) and ask questions in the **#help** channel.
+- Previous-period text changes with the active timeframe: "Yesterday", "Last Week", or "Last Month"
 
-### Expected behaviour
+### Screenshots
 
-- The text for the previous period's time should change based on the active timeframe. For Daily, it should read "Yesterday" e.g "Yesterday - 2hrs". For Weekly, it should read "Last Week" e.g. "Last Week - 32hrs". For monthly, it should read "Last Month" e.g. "Last Month - 19hrs".
+| Device  | Viewport | Screenshot                                       |
+| ------- | -------- | ------------------------------------------------ |
+| Mobile  | 375px    | ![Mobile screenshot](./screenshots/mobile.png)   |
+| Tablet  | 768px    | ![Tablet screenshot](./screenshots/tablet.png)   |
+| Desktop | 1440px   | ![Desktop screenshot](./screenshots/desktop.png) |
 
-## Where to find everything
+### Links
 
-Your task is to build out the project to the designs inside the `/design` folder. You will find both a mobile and a desktop version of the design.
+- Solution URL: [GitHub repository](https://github.com/Yahyaball/time-tracking-dashboard)
+- Live Site URL: [Add live site URL here](https://your-live-site-url.com)
 
-The designs are in JPG static format. Using JPGs will mean that you'll need to use your best judgment for styles such as `font-size`, `padding` and `margin`.
+## My process
 
-If you would like the Figma design file to gain experience using professional tools and build more accurate projects faster, you can [subscribe as a PRO member](https://www.frontendmentor.io/pro).
+### Built with
 
-You will find all the required assets in the `/images` folder. The assets are already optimized.
+- Semantic HTML5 markup
+- CSS custom properties via Tailwind CSS 4 `@theme`
+- Flexbox and CSS Grid
+- Mobile-first workflow
+- [Svelte 5](https://svelte.dev/) - runes (`$state`, `$props`)
+- [SvelteKit 3](https://kit.svelte.dev/) - app framework
+- [TypeScript](https://www.typescriptlang.org/) - type safety
+- [Vite 8](https://vite.dev/) - build tool
+- [Tailwind CSS 4](https://tailwindcss.com/) - styling
+- [@poppanator/sveltekit-svg](https://github.com/poppa/sveltekit-svg) - SVGs as components or URLs
+- [ESLint](https://eslint.org/) - linting (`typescript-eslint`, `eslint-plugin-svelte`)
 
-There is also a `style-guide.md` file containing the information you'll need, such as color palette and fonts.
+### What I learned
 
-## Using AI coding assistants
+#### 1. `@poppanator/sveltekit-svg` default import is a component, not a URL
 
-We've included two files to help you if you're using AI coding assistants (like Claude, GitHub Copilot, Cursor, etc.) while working on this challenge:
+The plugin's default type is `component`, so `import Icon from "./icon.svg"` gives you a Svelte component — useless inside `background-image: url(...)`. For CSS backgrounds you need the query suffix:
 
-- `AGENTS.md` - Contains detailed instructions for AI assistants on how to help you with this challenge. It's tailored to this challenge's difficulty level, so the AI will provide guidance appropriate to your learning stage—offering more support for beginner challenges and encouraging more independence on advanced ones.
-- `CLAUDE.md` - A pointer file that directs Claude-based tools to the AGENTS.md instructions.
+```js
+import iconUrl from "./icon.svg?url";
+```
 
-**How to use them:** You don't need to do anything! These files are automatically detected by most AI coding tools. The AI will read them and adjust its behavior to be a better learning partner—guiding you toward solutions rather than just giving you the answers.
+Meanwhile, `icon-ellipsis.svg?component` stays a component so it can inherit `currentColor` and take a `class`. Same file, two import styles, different jobs.
 
-**Note:** These files are designed to help you *learn*, not to do the work for you. The AI is instructed to ask questions, give hints, and explain concepts rather than writing complete solutions.
+#### 2. Data-URL backgrounds break when quotes collide
 
-## Building your project
+`?url` in dev can yield a `data:image/svg+xml,...` string that itself contains `'` characters (unencoded SVG attributes). Wrapping it as `url('{icon}')` ends the CSS string at the first inner quote → mangled URL → 404. Double quotes on the outside fix it:
 
-Feel free to use any workflow that you feel comfortable with. Below is a suggested process, but do not feel like you need to follow these steps:
+```svelte
+style:background-image={`url("${icon}")`}
+```
 
-1. Initialize your project as a public repository on [GitHub](https://github.com/). Creating a repo will make it easier to share your code with the community if you need help. If you're not sure how to do this, [have a read-through of this Try Git resource](https://try.github.io/).
-2. Configure your repository to publish your code to a web address. This will also be useful if you need some help during a challenge as you can share the URL for your project with your repo URL. There are a number of ways to do this, and we provide some recommendations below.
-3. Look through the designs to start planning out how you'll tackle the project. This step is crucial to help you think ahead for CSS classes to create reusable styles.
-4. Before adding any styles, structure your content with HTML. Writing your HTML first can help focus your attention on creating well-structured content.
-5. Write out the base styles for your project, including general content styles, such as `font-family` and `font-size`.
-6. Start adding styles to the top of the page and work down. Only move on to the next section once you're happy you've completed the area you're working on.
+#### 3. TalkBack reads "hrs" letter-by-letter
 
-## Deploying your project
+Screen readers spell out ambiguous abbreviations: "23 h-r-s" instead of "23 hours". Keep the visual `hrs`, give assistive tech the full word:
 
-As mentioned above, there are many ways to host your project for free. Our recommended hosts are:
+```svelte
+<span class="sr-only">{current} {current === 1 ? "hour" : "hours"}</span>
+<span aria-hidden="true">{current}{current === 1 ? "hr" : "hrs"}</span>
+```
 
-- [GitHub Pages](https://pages.github.com/)
-- [Vercel](https://vercel.com/)
-- [Netlify](https://www.netlify.com/)
+`sr-only` is Tailwind's visually-hidden utility; `aria-hidden` hides the decorative copy from the accessibility tree so nothing is announced twice.
 
-You can host your site using one of these solutions or any of our other trusted providers. [Read more about our recommended and trusted hosts](https://www.frontendmentor.io/guides/hosting-your-solution).
+#### 4. `aria-live` announces timeframe switches
 
-## Create a custom `README.md`
+When Daily/Weekly/Monthly updates the numbers, TalkBack users get no feedback unless something is a live region. `aria-live="polite"` on the stats `<p>` (not the whole card) announces the new values without stealing focus or re-reading the card title.
 
-We strongly recommend overwriting this `README.md` with a custom one. We've provided a template inside the [`README-template.md`](./README-template.md) file in this starter code.
+#### 5. Type exports from `.svelte` files don't resolve in ESLint
 
-The template provides a guide for what to add. A custom `README` will help you explain your project and reflect on your learnings. Please feel free to edit our template as much as you like.
+`export type Timeframe` from `UserCard.svelte` imported into `+page.svelte` typed as `any` under `typescript-eslint`'s program — even though `svelte-check` was happy. The cascade: `any` → unsafe assignments, unresolvable computed keys, unsafe returns. Fix: shared types live in a plain `.ts` file (`src/lib/types.ts`); components import from there.
 
-Once you've added your information to the template, delete this file and rename the `README-template.md` file to `README.md`. That will make it show up as your repository's README file.
+```ts
+// src/lib/types.ts
+export type Timeframe = "daily" | "weekly" | "monthly";
+```
 
-## Submitting your solution
+#### 6. Bracket notation keys straight off the timeframe string
 
-Submit your solution on the platform for the rest of the community to see. Follow our ["Complete guide to submitting solutions"](https://www.frontendmentor.io/guides/how-to-submit-solutions) for tips on how to do this.
+Once `timeframe` is a proper union type, `item.timeframes[timeframe]` picks the right slice with no branching — the `switch` only needs to map the previous-period label:
 
-Remember, if you're looking for feedback on your solution, be sure to ask questions when submitting it. The more specific and detailed you are with your questions, the higher the chance you'll get valuable feedback from the community.
+```ts
+const { current, previous } = item.timeframes[timeframe];
+// switch (timeframe) only sets label: "Yesterday" | "Last Week" | "Last Month"
+```
 
-## Sharing your solution
+### Continued development
 
-There are multiple places you can share your solution:
+- **Contrast pass on `purple-500` / `navy-200` labels** — calculated 3.84:1 and 3.46:1 (below AA 4.5:1); kept original palette for design fidelity, worth revisiting
+- **`prefers-reduced-motion`** — only color transitions today; add the media query if motion grows
+- **Automated a11y tests** — `vitest-axe` in CI so heading/ARIA regressions get caught without a manual TalkBack pass
+- **Adapter swap** — `adapter-auto` for local; pin `adapter-vercel` / `adapter-netlify` / `adapter-static` for the deploy target
 
-1. Share your solution page in the **#finished-projects** channel of the [community](https://www.frontendmentor.io/community). 
-2. Share on [X (formerly Twitter)](https://x.com/frontendmentor) and mention **@frontendmentor**, including the repo and live URLs in your post. We'd love to take a look at what you've built and help share it around.
-3. Share your solution on [LinkedIn](https://www.linkedin.com/company/frontend-mentor/).
-4. Blog about your experience building your project. Writing about your workflow, technical choices, and talking through your code is a brilliant way to reinforce what you've learned. Great platforms to write on are [dev.to](https://dev.to/), [Hashnode](https://hashnode.com/), and [CodeNewbie](https://community.codenewbie.org/).
+### Useful resources
 
-We provide templates to help you share your solution once you've submitted it on the platform. Please do edit them and include specific questions when you're looking for feedback.
+- [@poppanator/sveltekit-svg README](https://github.com/poppa/sveltekit-svg) - `?url` vs `?component` vs `?dataurl`.
+- [MDN: `background-image`](https://developer.mozilla.org/en-US/docs/Web/CSS/background-image) - `url()`, data URLs, quoting rules.
+- [WCAG 1.4.3 Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) - Why 4.5:1 applies to 18px text.
+- [Tailwind CSS: `sr-only`](https://tailwindcss.com/docs/visually-hidden) - Visually hidden but still announced.
+- [MDN: `aria-live`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-live) - `polite` vs `assertive` for dynamic content.
+- [typescript-eslint: `no-unsafe-assignment`](https://typescript-eslint.io/rules/no-unsafe-assignment) - What "error typed value" means and why `any` cascades.
+- [Svelte docs: style directives](https://svelte.dev/docs/svelte/style) - `style:background-image` vs inline `style`.
 
-The more specific you are with your questions the more likely it is that another member of the community will give you feedback.
+### AI Collaboration
 
-## Got feedback for us?
+**Tool:** [opencode](https://opencode.ai) (MiMo-V2.6-Flash Free) as a paired mentor.
 
-We love receiving feedback! We're always looking to improve our challenges and our platform. So if you have anything you'd like to mention, please email hi[at]frontendmentor[dot]io.
+**How I used it:**
 
-This challenge is completely free. Please share it with anyone who will find it useful for practice.
+- **Concept coaching** — why the SVG import wasn't a string, how CSS `url()` quoting works, when Flexbox vs Grid applies, what TalkBack actually announces.
+- **Debugging loops** — background 404 → logged the import → component not URL → `?url`; still 404 → inspected the style attribute → quote collision; "23 h-r-s" → `sr-only` + `aria-hidden` split.
+- **Audits** — full pass for bugs, accessibility, and responsive design before deploy (dead button scope call, contrast math, landmark/heading structure).
+- **Verification** — every change checkpointed with `npm run check`, `npm run lint`.
 
-**Have fun building!** 🚀
+**What worked:**
+
+- **One instruction → one checkpoint.** Each fix landed with a clean `check`/`lint` before the next.
+- **Hypothesis, then reproduce.** "What does `console.log(Icon)` show?" beat guessing at the plugin docs.
+- **Learner does the typing.** Hints first ("what does the README say the default type is?"), code written by me — the TalkBack pattern and `getStats` switch are mine now.
+
+**What didn’t:**
+
+- Asking for a full solution up front — the quote-collision bug took a few rounds, but each round taught a durable CSS rule.
+- Skipping the Elements panel — the mangled `style` attribute was the proof; without it we'd still be guessing.
+
+**Rule of thumb I'd keep:** treat AI output as a _hypothesis_. `svelte-check`, `eslint`, a production build, and a real screen reader are the judges.
+
+## Author
+
+- Frontend Mentor - [@Yahyaball](https://www.frontendmentor.io/profile/Yahyaball)
