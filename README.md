@@ -48,8 +48,8 @@ Expected behaviour:
 
 ### Links
 
-- Solution URL: [GitHub repository](https://github.com/Yahyaball/time-tracking-dashboard)
-- Live Site URL: [Add live site URL here](https://your-live-site-url.com)
+- Solution URL: https://github.com/Yahyaball/time-tracking-dashboard
+- Live Site URL: https://yahyaball.github.io/time-tracking-dashboard/
 
 ## My process
 
