@@ -1,7 +1,6 @@
 <script lang="ts">
   import UserCardButton from "./UserCardButton.svelte";
-
-  export type Timeframe = "daily" | "weekly" | "monthly";
+  import type { Timeframe } from "#lib/types.ts";
 
   interface Props {
     avatar: string;
@@ -27,7 +26,7 @@
     <img
       src={avatar}
       alt=""
-      class="size-8 outline-3 rounded-full outline-white lg:shadow-[0_4px_4px_0_rgba(0,0,0,0.25)]"
+      class="size-8 outline-3 rounded-full outline-white lg:shadow-[0_4px_4px_0_rgba(0,0,0,0.25)] lg:size-9.75"
     />
     <h1 class="flex flex-col gap-1 preset-6 text-navy-200 lg:gap-0">
       Report for

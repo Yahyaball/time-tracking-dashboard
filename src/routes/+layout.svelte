@@ -7,6 +7,7 @@
 
 <svelte:head>
   <link rel="icon" href="/favicon.svg" />
+  <title>Time tracking dashboard</title>
 </svelte:head>
 
 {@render children()}

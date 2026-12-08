@@ -1,5 +1,6 @@
 <script lang="ts">
-  import UserCard, { type Timeframe } from "#lib/components/UserCard.svelte";
+  import UserCard from "#lib/components/UserCard.svelte";
+  import type { Timeframe } from "#lib/types.ts";
   import JeremyAvatar from "#lib/assets/images/image-jeremy.png";
   import TrackCard from "#lib/components/TrackCard.svelte";
   import data from "#lib/data/data.json";
@@ -22,7 +23,7 @@
     color: string;
   }
 
-  const styleNames: Record<string, Styling> = {
+  const styleNames: Record<DataItem["title"], Styling> = {
     Work: {
       icon: Work,
       color: "bg-orange-300",
@@ -74,7 +75,7 @@
     <UserCard
       avatar={JeremyAvatar}
       name="Jeremy Robson"
-      timeframe={(choice) => (timeframe = choice)}
+      timeframe={(choice: Timeframe) => (timeframe = choice)}
     />
   </header>
   <main class="lg:flex-3/4">
