@@ -13,7 +13,7 @@
 </script>
 
 <section
-  class={`${bgColor} min-h-20 rounded-[0.9375rem] bg-no-repeat bg-position-[right_17.42px_top_-10.91px] flex items-end md:min-h-[13.3125rem] md:bg-size-[57.48px] md:bg-position-[right_12.92px_top_-8.04px] lg:w-auto lg:h-30.5 hover:[&>div]:bg-navy-800`}
+  class={`${bgColor} min-h-20 rounded-[0.9375rem] bg-no-repeat bg-position-[right_17.42px_top_-10.91px] flex items-end md:min-h-[13.3125rem] md:bg-size-[57.48px] md:bg-position-[right_12.92px_top_-8.04px] lg:w-auto lg:h-30.5 hover:[&>div]:bg-navy-800 lg:bg-size-[78px] lg:bg-position-[right_17.42px_top_-10.91px]`}
   style:background-image={`url("${icon}")`}
 >
   <div
