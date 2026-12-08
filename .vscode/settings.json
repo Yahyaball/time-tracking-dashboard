@@ -2,5 +2,5 @@
   "files.associations": {
     "*.css": "tailwindcss"
   },
-  "conventionalCommits.scopes": ["user-card", "layout"]
+  "conventionalCommits.scopes": ["user-card", "layout", "track-card"]
 }

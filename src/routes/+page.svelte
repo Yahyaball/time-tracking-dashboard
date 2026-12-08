@@ -16,7 +16,7 @@
   />
 </header>
 <main>
-  <TrackCard icon={Icon} />
+  <TrackCard icon={Icon} current={32} previous={36} />
 </main>
 
 <style lang="postcss">
