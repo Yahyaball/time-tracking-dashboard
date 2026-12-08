@@ -2,15 +2,18 @@
   import Ellipsis from "#lib/assets/images/icon-ellipsis.svg?component";
   interface Props {
     icon: string;
+    title: string;
     current: number;
     previous: number;
+    label: string;
+    bgColor: string;
   }
 
-  let { icon, current, previous }: Props = $props();
+  let { icon, title, current, previous, label, bgColor }: Props = $props();
 </script>
 
 <section
-  class="min-h-20 bg-orange-300 rounded-[0.9375rem] bg-no-repeat bg-position-[right_17.42px_top_-10.91px] flex items-end"
+  class={`${bgColor} min-h-20 rounded-[0.9375rem] bg-no-repeat bg-position-[right_17.42px_top_-10.91px] flex items-end`}
   style:background-image={`url("${icon}")`}
 >
   <div
@@ -19,14 +22,14 @@
     <button
       class="cursor-pointer text-white preset-5 font-medium flex items-center justify-between w-full group"
     >
-      Work
+      {title}
       <Ellipsis
         class="text-navy-200 group-hover:text-white transition-colors"
       />
     </button>
     <p class="text-white preset-3 flex items-center justify-between">
       {current}hrs
-      <span class="preset-6 text-navy-200">Last Week - {previous}hrs</span>
+      <span class="preset-6 text-navy-200">{label} - {previous}hrs</span>
     </p>
   </div>
 </section>
