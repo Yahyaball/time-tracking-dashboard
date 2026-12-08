@@ -1,8 +1,11 @@
 <script lang="ts">
   import UserCard, { type Timeframe } from "#lib/components/UserCard.svelte";
   import JeremyAvatar from "#lib/assets/images/image-jeremy.png";
+  import TrackCard from "#lib/components/TrackCard.svelte";
+  import Icon from "#lib/assets/images/icon-work.svg?url";
 
   let timeframe = $state<Timeframe | null>("weekly");
+  console.log(Icon);
 </script>
 
 <header>
@@ -12,6 +15,9 @@
     timeframe={(choice) => (timeframe = choice)}
   />
 </header>
+<main>
+  <TrackCard icon={Icon} />
+</main>
 
 <style lang="postcss">
   @reference "./layout.css";
